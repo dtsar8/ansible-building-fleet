@@ -1,0 +1,19 @@
+.PHONY: setup lint syntax molecule deploy-check ci
+
+setup:
+	pip3 install -r requirements.txt
+
+lint:
+	yamllint roles inventories group_vars molecule site.yml
+	ansible-lint site.yml roles molecule/default/converge.yml molecule/default/verify.yml
+
+syntax:
+	ansible-playbook --syntax-check -i inventories/dev/hosts.ini site.yml
+
+molecule:
+	ANSIBLE_ROLES_PATH=$$PWD/roles ANSIBLE_ALLOW_BROKEN_CONDITIONALS=1 molecule test
+
+deploy-check:
+	ansible-playbook --check --diff -i inventories/dev/hosts.ini site.yml --limit sim-a1
+
+ci: lint syntax molecule

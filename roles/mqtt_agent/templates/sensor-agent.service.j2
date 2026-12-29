@@ -1,0 +1,13 @@
+[Unit]
+Description=Building sensor agent (lab simulation)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sensoragent
+ExecStart=/usr/local/bin/sensor-agent.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

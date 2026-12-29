@@ -1,0 +1,9 @@
+---
+- name: Building fleet baseline
+  hosts: zones
+  become: true
+  roles:
+    - common
+    - network
+    - mqtt_agent
+    - monitoring

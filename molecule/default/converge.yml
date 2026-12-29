@@ -1,0 +1,12 @@
+---
+- name: Converge building fleet roles
+  hosts: all
+  become: true
+  vars:
+    network_net_mode: static
+    building_sensor_zone: zone_a
+  roles:
+    - common
+    - network
+    - mqtt_agent
+    - monitoring

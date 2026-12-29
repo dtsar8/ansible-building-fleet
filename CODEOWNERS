@@ -1,0 +1,5 @@
+# Fill in maintainers before inviting contributors.
+# roles/common/ @maintainer
+# roles/network/ @maintainer
+# roles/mqtt_agent/ @maintainer
+# roles/monitoring/ @maintainer

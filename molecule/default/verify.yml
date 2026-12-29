@@ -1,0 +1,31 @@
+---
+- name: Verify building fleet baseline
+  hosts: all
+  become: true
+  tasks:
+    - name: Slurp rendered configs
+      ansible.builtin.slurp:
+        src: "{{ item }}"
+      loop:
+        - /etc/building-node.conf
+        - /etc/netplan/99-building.yaml
+        - /etc/systemd/system/node_exporter.service
+      register: slurped
+
+    - name: Identity and netplan match static net_mode
+      ansible.builtin.assert:
+        that:
+          - "'network_net_mode=static' in (slurped.results[0].content | b64decode)"
+          - "'dhcp4: false' in (slurped.results[1].content | b64decode)"
+          - "'192.0.2.11/24' in (slurped.results[1].content | b64decode)"
+          - "(slurped.results[2].content | b64decode) | length > 0"
+
+    - name: Sensor agent script is executable and runs
+      ansible.builtin.command: /usr/local/bin/sensor-agent.py
+      register: agent_out
+      changed_when: false
+
+    - name: Agent output parses as JSON with zone
+      ansible.builtin.assert:
+        that:
+          - "(agent_out.stdout | from_json).zone == 'zone_a'"

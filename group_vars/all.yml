@@ -1,0 +1,9 @@
+---
+network_net_mode: dhcp
+network_static_ip: 192.0.2.11/24
+network_static_gateway: 192.0.2.1
+network_dns_servers:
+  - 192.0.2.1
+mqtt_agent_broker_host: 192.0.2.10
+mqtt_agent_broker_port: 1883
+common_timezone: Europe/Berlin

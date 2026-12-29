@@ -1,0 +1,46 @@
+---
+- name: Ensure Debian-like only (lab scope)
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] == 'Debian'
+    fail_msg: "This baseline targets Debian/Ubuntu hosts only"
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+  changed_when: false
+
+- name: Install base packages
+  ansible.builtin.apt:
+    name:
+      - tzdata
+      - chrony
+    state: present
+
+- name: Set common_timezone
+  ansible.builtin.file:
+    src: "/usr/share/zoneinfo/{{ common_timezone }}"
+    dest: /etc/localtime
+    state: link
+    force: true
+
+- name: Create sensor group
+  ansible.builtin.group:
+    name: sensor
+    system: true
+    state: present
+
+- name: Create sensor agent user
+  ansible.builtin.user:
+    name: sensoragent
+    group: sensor
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+    state: present
+
+- name: Render node identity config
+  ansible.builtin.template:
+    src: building-node.conf.j2
+    dest: /etc/building-node.conf
+    mode: "0644"
