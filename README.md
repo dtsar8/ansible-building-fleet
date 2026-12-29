@@ -27,7 +27,7 @@ make ci       # lint + syntax + molecule
 
 - Python: dynamisches Inventory (YAML/CSV) und Preflight-Validator (SSH/NTP/MQTT-Port/Platz).
 - Echte Sensortreiber (DHT22/BME280/Arduino seriell) hinter derselben Agenten-Schnittstelle.
-- Repository-CI ist konfiguriert (GitHub Actions + lokales GitLab, beide via `make ci`); Ergebnisse werden nach den ersten Läufen eingetragen.
+- Repository-CI ist konfiguriert und grün: GitHub Actions Run 52534053068 (lint-syntax + molecule), lokales GitLab Pipeline 9 auf Jetson (lint-syntax + molecule).
 
 ## Nachweis für v1
 
