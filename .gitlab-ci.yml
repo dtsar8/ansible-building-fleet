@@ -1,0 +1,18 @@
+stages:
+  - lint
+  - molecule
+
+before_script:
+  - pip install -r requirements.txt
+
+lint-syntax:
+  stage: lint
+  image: python:3.12-slim
+  script:
+    - make lint syntax
+
+molecule:
+  stage: molecule
+  image: python:3.12-slim
+  script:
+    - make molecule

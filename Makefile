@@ -1,3 +1,6 @@
+export ANSIBLE_ROLES_PATH := $(CURDIR)/roles
+export ANSIBLE_ALLOW_BROKEN_CONDITIONALS := 1
+
 .PHONY: setup lint syntax molecule deploy-check ci
 
 setup:
@@ -11,7 +14,7 @@ syntax:
 	ansible-playbook --syntax-check -i inventories/dev/hosts.ini site.yml
 
 molecule:
-	ANSIBLE_ROLES_PATH=$$PWD/roles ANSIBLE_ALLOW_BROKEN_CONDITIONALS=1 molecule test
+	molecule test
 
 deploy-check:
 	ansible-playbook --check --diff -i inventories/dev/hosts.ini site.yml --limit sim-a1
