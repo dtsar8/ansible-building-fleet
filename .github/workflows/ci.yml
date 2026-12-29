@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      # ansible==9.13.0 bundles community.docker/ansible.posix collections,
+      # so molecule-docker does not depend on Galaxy API availability.
+      - run: pip install 'molecule==24.9.0' 'molecule-docker==2.1.0' 'ansible==9.13.0'
       - run: make molecule
